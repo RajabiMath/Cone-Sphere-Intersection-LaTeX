@@ -1,0 +1,121 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{fontawesome5}
+
+\pgfplotsset{compat=1.18}
+
+% --- LUXURY COLOR PALETTE ---
+\definecolor{deepnavy}{RGB}{10, 25, 60}
+\definecolor{richgold}{RGB}{212, 175, 55}
+\definecolor{rubyred}{RGB}{180, 20, 50}
+\definecolor{cream}{RGB}{250, 248, 245}
+\definecolor{chicbronze}{RGB}{120, 80, 40}
+
+\pagecolor{cream}
+
+\begin{document}
+	
+	% --- HEADER ---
+	\begin{center}
+		{\color{deepnavy}\Huge \textbf{\faGem \ The Golden Intersection}}\\
+		\vspace{0.3cm}
+		{\color{richgold}\rule{0.6\linewidth}{2pt}}\\
+		\vspace{0.5cm}
+		{\large \color{deepnavy} Engineering Visualization: Cone \& Sphere Intersection}
+	\end{center}
+	\vspace{0.5cm}
+	
+	% --- THE MASTERPIECE 3D PLOT ---
+	\begin{center}
+		\begin{tikzpicture}
+			\begin{axis}[
+				width=15cm, height=13cm,
+				view={35}{20},
+				axis lines=center,
+				axis line style={-stealth, ultra thick, color=deepnavy},
+				xlabel={\textbf{\color{deepnavy}\large x}},
+				ylabel={\textbf{\color{deepnavy}\large y}},
+				zlabel={\textbf{\color{deepnavy}\large z}},
+				xmin=-1.5, xmax=1.5,
+				ymin=-1.5, ymax=1.5,
+				zmin=-0.2, zmax=1.4,
+				ticks=none,
+				z buffer=sort,
+				]
+				
+				% --- A. THE CONE (Gold + Bronze Mesh) ---
+				\addplot3[
+				surf,
+				shader=faceted interp,
+				faceted color=chicbronze,
+				opacity=0.6,
+				color=richgold,
+				domain=0:0.8,
+				y domain=0:360,
+				samples=15,
+				samples y=25,
+				]
+				({x*cos(y)}, {x*sin(y)}, {x});
+				
+				% --- B. THE SPHERE CAP (Gold + Bronze Mesh) ---
+				\addplot3[
+				surf,
+				shader=faceted interp,
+				faceted color=chicbronze,
+				opacity=0.9,
+				color=richgold!90!white,
+				domain=0:360,
+				y domain=0:45,
+				samples=25,
+				samples y=10,
+				]
+				({sin(y)*cos(x)}, {sin(y)*sin(x)}, {cos(y)});
+				
+				% --- C. THE INTERSECTION RING ---
+				\addplot3[
+				draw=rubyred,
+				line width=2.5pt,
+				domain=0:360,
+				samples=50,
+				y domain=0:0,
+				]
+				({cos(x)/sqrt(2)}, {sin(x)/sqrt(2)}, {1/sqrt(2)});
+				
+				% --- D. LABELS & EQUATIONS (DEEP NAVY) ---
+				\node[pin={[pin edge={thick, deepnavy}, align=center, text=deepnavy]10:{\footnotesize \textbf{Sphere Cap}\\{\color{deepnavy}$x^2+y^2+z^2=1$}}}] 
+				at (axis cs:0, 0.5, 0.95) {};
+				
+				\node[pin={[pin edge={thick, deepnavy}, align=center, text=deepnavy]350:{\footnotesize \textbf{Cone Surface}\\{\color{deepnavy}$z = \sqrt{x^2+y^2}$}}}] 
+				at (axis cs:0.6, 0.6, 0.5) {};
+				
+			\end{axis}
+			
+			% --- CAPTION ---
+			\node[below=1.5cm, align=center, font=\footnotesize\color{deepnavy}] at (current bounding box.south) {
+				\textit{High-precision Wireframe Rendering using PGFPlots}
+			};
+			
+		\end{tikzpicture}
+	\end{center}
+	
+	% --- FOOTER (THE ULTIMATE PROFESSIONAL STYLE) ---
+	\vfill
+	\begin{center}
+		\color{deepnavy}
+		\rule{0.8\linewidth}{0.5pt} \\
+		\vspace{0.3cm}
+		{\large \textbf{Designed by: Mohammad Rajabi}} \\
+		\vspace{0.1cm}
+		% استفاده از فونت ایتالیک پالاتینو برای علامت & هنری
+		{\small \textit{Mathematics Instructor \hspace{2pt} {\fontfamily{ppl}\selectfont\itshape\&} \hspace{2pt} \LaTeX \ Specialist}} \\
+		\vspace{0.3cm}
+		{\small \faEnvelope \ \textbf{m.rajabii@outlook.com}} \\
+		\vspace{0.2cm}
+		{\footnotesize \faCode \ \textbf{Engine:} \LaTeX \ \quad | \quad \faCube \ \textbf{Package:} \texttt{PGFPlots}}
+	\end{center}
+	
+\end{document}
