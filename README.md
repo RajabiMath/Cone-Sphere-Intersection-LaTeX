@@ -19,7 +19,7 @@ The visualization highlights the "Ice Cream Cone" region formed by:
 **Mohammad Rajabi**
 *Mathematics Instructor & LaTeX Specialist*
 - **Email:** m.rajabii@outlook.com
-- **Portfolio:** [Talif Honar](https://talifhonar.com)
+
 
 ---
 *© 2026 Mohammad Rajabi. All Rights Reserved.*
